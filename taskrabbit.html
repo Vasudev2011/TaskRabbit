@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskRabbit India — Local Help, Fast</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', system-ui, sans-serif;
+      --bg: #fff6eb;
+      --page: #fdf7ef;
+      --panel: #ffffff;
+      --surface: #f7ede5;
+      --surface-2: #f1e4d5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #f97316;
+      --accent-2: #22c55e;
+      --brand: #c2410c;
+      --border: rgba(148, 163, 184, 0.15);
+      --shadow: 0 28px 80px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at top, rgba(249, 115, 22, 0.15), transparent 22%), linear-gradient(180deg, #fff6eb 0%, #fef8f2 40%, #f9fafb 100%); color: var(--text); }
+
+    body {
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(1200px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      width: 2rem;
+      height: 2rem;
+      display: grid;
+      place-items: center;
+      border-radius: 0.9rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1120;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.9rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+      max-width: 12ch;
+    }
+
+    .hero-copy p {
+      max-width: 42rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .button-primary,
+    .button-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 1rem 1.9rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      color: #111827;
+    }
+
+    .button-secondary {
+      background: #ffffff;
+      color: var(--brand);
+      border: 1px solid rgba(249, 115, 22, 0.18);
+    }
+
+    .button-primary:hover,
+    .button-secondary:hover { transform: translateY(-1px); }
+
+    .hero-panel {
+      position: relative;
+      min-height: 420px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      inset: -12% 0 40%;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.18), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-panel .info-box {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .hero-panel h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-panel p {
+      color: var(--muted);
+      max-width: 30rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 20px;
+      padding: 1.3rem;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .services,
+    .how-it-works,
+    .testimonials {
+      margin-top: 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 { margin: 0; font-size: 2rem; }
+
+    .section-header p { color: var(--muted); max-width: 48rem; }
+
+    .service-grid,
+    .process-grid,
+    .testimonial-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .service-card,
+    .process-card,
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 1.75rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+
+    .service-card h3,
+    .process-card h3,
+    .testimonial-card h3 { margin-top: 1rem; margin-bottom: 0.75rem; font-size: 1.15rem; }
+
+    .service-card p,
+    .process-card p,
+    .testimonial-card p { color: var(--muted); font-size: 0.98rem; }
+
+    .service-card .icon,
+    .process-card .icon {
+      width: 3.2rem;
+      height: 3.2rem;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(249, 115, 22, 0.12);
+      color: #ea580c;
+      font-size: 1.4rem;
+    }
+
+    .process-card { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+
+    .process-card .step {
+      width: 3rem;
+      height: 3rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1120;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .testimonial-card blockquote {
+      margin: 0 0 1rem;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .testimonial-card footer {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .profile-dot {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f97316, #22c55e);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .service-grid,
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .hero-panel { min-height: 360px; }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 1.2rem 0 3rem; }
+      header { flex-direction: column; align-items: flex-start; }
+      nav { gap: 0.9rem; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .hero-panel { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#">
+        <span>TI</span>
+        <div>
+          <div>TaskRabbit India</div>
+          <small style="color: var(--muted); font-size: 0.8rem;">Har sheher ka trusted help</small>
+        </div>
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#testimonials">Reviews</a>
+        <a class="button-secondary" href="#get-started">Get started</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Trusted help for every task across India.</h1>
+        <p>Book verified local helpers for home cleaning, repairs, delivery, event support and everyday errands in Bengaluru, Mumbai, Delhi, Hyderabad and beyond.</p>
+        <div class="hero-actions">
+          <button class="button-primary">Book local help</button>
+          <button class="button-secondary">Explore categories</button>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="info-box">
+          <div>
+            <h2>Instant local support in your city</h2>
+            <p>Connect with experienced helpers nearby, compare reviews, and schedule work with confidence on a platform built for Indian homes and busy city life.</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <strong>3.2M+</strong>
+              Tasks completed across India
+            </div>
+            <div class="stat-card">
+              <strong>4.8/5</strong>
+              Average user rating
+            </div>
+            <div class="stat-card">
+              <strong>40+</strong>
+              Cities covered nationwide
+            </div>
+            <div class="stat-card">
+              <strong>Secure</strong>
+              Payments and support
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="section-header">
+        <div>
+          <h2>Popular services in your neighbourhood</h2>
+          <p>Choose help that fits your lifestyle — from home maintenance to festival preparations and local delivery.</p>
+        </div>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="icon">🧹</div>
+          <h3>Home cleaning</h3>
+          <p>Daily cleaning, deep home refresh, and special cleaning for celebrations like Diwali and Eid.</p>
+        </article>
+        <article class="service-card">
+          <div class="icon">🛠️</div>
+          <h3>Home repairs</h3>
+          <p>Electricians, carpenters, plumbing help and setup support for AC, geysers, and shelves.</p>
+        </article>
+        <article class="service-card">
+          <div class="icon">📦</div>
+          <h3>Delivery & errands</h3>
+          <p>Groceries, parcels, pharmacy pick-up, and last-mile delivery from nearby stores.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="how-it-works">
+      <div class="section-header">
+        <div>
+          <h2>How it works</h2>
+          <p>Book help in three easy steps and manage everything from request to payment in one place.</p>
+        </div>
+      </div>
+      <div class="process-grid">
+        <article class="process-card">
+          <div class="step">1</div>
+          <div>
+            <h3>Post your task</h3>
+            <p>Share what you need and when you need it — whether it is a home repair, cleaning, or delivery.</p>
+          </div>
+        </article>
+        <article class="process-card">
+          <div class="step">2</div>
+          <div>
+            <h3>Pick the right helper</h3>
+            <p>Browse profiles, ratings, and prices for helpers available nearby.</p>
+          </div>
+        </article>
+        <article class="process-card">
+          <div class="step">3</div>
+          <div>
+            <h3>Confirm and relax</h3>
+            <p>Schedule the service, chat with your helper, and pay securely after the task is done.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+      <div class="section-header">
+        <div>
+          <h2>Trusted by Indian families</h2>
+          <p>Stories from users who found easy, reliable help for home and daily life.</p>
+        </div>
+      </div>
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <blockquote>“I booked a cleaner for my Diwali deep clean, and everything was sparkling on time. The same-day helper was friendly and professional.”</blockquote>
+          <footer><span class="profile-dot">P</span> Priya S., Mumbai</footer>
+        </article>
+        <article class="testimonial-card">
+          <blockquote>“My electrician arrived promptly in Bengaluru and fixed the wiring quickly. The whole experience felt smooth and secure.”</blockquote>
+          <footer><span class="profile-dot">A</span> Arjun D., Bengaluru</footer>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>TaskRabbit India</strong> — smart local help for modern Indian homes.
+      </div>
+      <div>© 2026 TaskRabbit India demo. Designed for Indian cities and everyday tasks.</div>
+    </footer>
+  </div>
+</body>
+</html>
